@@ -2,6 +2,8 @@ const router = require('express').Router();
 const bookController = require('../controllers/bookController');
 const { requireAuth, authorize } = require('../middleware/auth');
 
+router.get('/public', bookController.listBooks); // open to everyone, used by the home page
+
 router.use(requireAuth);
 
 router.get('/', bookController.listBooks); //                                          GET    /api/books

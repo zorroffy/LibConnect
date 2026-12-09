@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { api, saveSession } from "./api";
+import Navbar from "./Navbar";
 
 function Register() {
   const [name, setName] = useState("");
@@ -23,6 +24,8 @@ function Register() {
   }
 
   return (
+    <div className="container">
+    <Navbar current="/register" />
     <div className="login-container">
       <h2>Create Account</h2>
 
@@ -65,6 +68,7 @@ function Register() {
         Already have an account?
         <a href="/login"> Login here</a>
       </p>
+    </div>
     </div>
   );
 }

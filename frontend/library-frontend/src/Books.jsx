@@ -1,7 +1,8 @@
 
 import { useState } from "react";
 import { useEffect } from "react";
-import { api, clearSession, getUser } from "./api";
+import { api } from "./api";
+import Navbar from "./Navbar";
 
 function Books() {
   const [books, setBooks] = useState([]);
@@ -105,10 +106,9 @@ function Books() {
   );
 
   return (
-    <div className="books-container">
-      <p>
-        Signed in as {getUser()?.name} | <a href="/">Home</a> | <a href="/login" onClick={() => clearSession()}>Sign out</a>
-      </p>
+    <div className="container">
+      <Navbar current="/books" />
+      <div className="books-container">
 
       <h2>Available Books</h2>
       <p>Explore our library collection.</p>
@@ -207,7 +207,7 @@ function Books() {
             <div className="book-card" key={book.id}>
               <h3>{book.title}</h3>
               <p>Author: {book.author}</p>
-              <p>Category: {book.category}</p>
+              <span className="tag">{book.category}</span>
 
               <button onClick={() => setSelectedBook(book)}>
                 View Details
@@ -244,6 +244,7 @@ function Books() {
           </div>
         </div>
       )}
+      </div>
     </div>
   );
 }
