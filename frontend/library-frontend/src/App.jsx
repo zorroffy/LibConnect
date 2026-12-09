@@ -1,51 +1,23 @@
-
 import "./App.css";
+import Home from "./Home";
 import Login from "./Login";
 import Register from "./Register";
 import Books from "./Books";
+import Users from "./Users";
+import Profile from "./Profile";
+import Loans from "./Loans";
 
 function App() {
   const path = window.location.pathname;
 
-  if (path === "/login") {
-    return <Login />;
-  }
+  if (path === "/login") return <Login />;
+  if (path === "/register") return <Register />;
+  if (path === "/books") return <Books />;
+  if (path === "/users") return <Users />;
+  if (path === "/profile") return <Profile />;
+  if (path === "/loans") return <Loans />;
 
-  if (path === "/register") {
-    return <Register />;
-  }
-
-  if (path === "/books") {
-    return <Books />;
-  }
-
-  return (
-    <div className="container">
-      <header className="navbar">
-        <h1>📚 My Library</h1>
-
-        <nav>
-          <a href="/">Home</a>
-          <a href="/books">Books</a>
-          <a href="/login">Login</a>
-          <a href="/register">Register</a>
-        </nav>
-      </header>
-
-      <main className="hero">
-        <h2>Welcome to My Library</h2>
-
-        <p>
-          Discover, explore and manage
-          your favourite books in one place.
-        </p>
-
-        <button onClick={() => window.location.href = "/books"}>
-          Explore Books
-        </button>
-      </main>
-    </div>
-  );
+  return <Home />;
 }
 
 export default App;

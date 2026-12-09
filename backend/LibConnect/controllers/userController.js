@@ -90,6 +90,7 @@ exports.deleteUser = async (req, res, next) => {
   try {
     const { id } = req.params;
     if (!isValidId(id)) return res.status(400).json({ error: 'Invalid user id' });
+    if (req.userId.toString() === id) return res.status(400).json({ error: 'You cannot delete your own account' });
     const user = await User.findById(id);
     if (!user) return res.status(404).json({ error: 'User not found' });
     await user.deleteOne();
