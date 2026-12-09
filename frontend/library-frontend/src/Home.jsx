@@ -19,7 +19,7 @@ function HomePage() {
       <main className="hero">
         <img className="hero-logo" src="/logo.png" alt="LibConnect Crew logo" />
         <h2>Welcome to LibConnect</h2>
-        <p>Discover, borrow and manage your favourite books in one place.</p>
+        <p>Browse the shelf,borrow a book,and return with a click.</p>
         <button onClick={() => (window.location.href = "/books")}>Explore Books</button>
       </main>
 
